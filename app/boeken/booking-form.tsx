@@ -38,7 +38,16 @@ export function BookingForm({ initial }: { initial: { datum?: string; type?: str
         </div>
       </div>
 
-      {state.message && <p role="alert" className="mb-6 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink-50">{state.message}</p>}
+      {state.message && (
+        <div role="alert" className="mb-6 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink-50">
+          <p>{state.message}</p>
+          {state.mailto && (
+            <Button asChild size="sm" className="mt-3">
+              <a href={state.mailto}>Verstuur per mail</a>
+            </Button>
+          )}
+        </div>
+      )}
 
       <fieldset data-step="0" hidden={step !== 0} className="grid gap-5">
         <legend className="sr-only">{stepTitles[0]}</legend>

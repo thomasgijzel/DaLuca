@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { eventTypes, site } from "@/content/site";
+import { bookingText, sendBookingEmails } from "@/lib/booking-email";
 
 const schema = z.object({
   datum: z.string().min(1, "Kies een datum"),
@@ -16,18 +18,32 @@ const schema = z.object({
   website: z.string().max(0).optional(), // honeypot
 });
 
-export type BookingState = { errors?: Record<string, string[] | undefined>; message?: string };
+export type BookingState = {
+  errors?: Record<string, string[] | undefined>;
+  message?: string;
+  /** Set when sending failed: a ready-made mail to Rick, so the request is never lost. */
+  mailto?: string;
+};
 
 export async function submitBooking(_: BookingState, formData: FormData): Promise<BookingState> {
   const parsed = schema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { errors: z.flattenError(parsed.error).fieldErrors, message: "Controleer de gemarkeerde velden." };
   }
-  if (parsed.data.website) redirect("/boeken/bedankt"); // silently drop bots
+  const { website, ...data } = parsed.data;
+  const booking = { ...data, type: eventTypes.find((t) => t.value === data.type)?.label ?? data.type };
+  if (website) redirect("/boeken/bedankt"); // silently drop bots
 
-  // TODO: send via Resend (notification to Rick + confirmation to client) and store in CRM.
-  // e.g. await resend.emails.send({ from: "boekingen@rickdaluca.nl", to: site.email, ... })
-  console.info("[booking]", { ...parsed.data, email: "<redacted>", telefoon: "<redacted>" });
+  try {
+    await sendBookingEmails(booking);
+  } catch (e) {
+    console.error("[booking] verzenden mislukt", e);
+    const subject = `Aanvraag: ${booking.type} (${booking.naam})`;
+    return {
+      message: "Je aanvraag kon niet automatisch worden verstuurd. Stuur hem met één klik per mail, alles staat er al in.",
+      mailto: `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bookingText(booking))}`,
+    };
+  }
 
   redirect("/boeken/bedankt");
 }

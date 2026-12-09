@@ -42,7 +42,7 @@ export function Nav() {
       )}
     >
       <nav aria-label="Hoofdmenu" className="container-site flex h-14 items-center justify-between md:h-16">
-        <Logo />
+        <Logo eager />
 
         {/* Desktop */}
         <ul className="hidden items-center gap-1 lg:flex">

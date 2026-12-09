@@ -12,7 +12,7 @@ export function HeroTitle() {
   const reduce = useReducedMotion();
   let i = 0;
   return (
-    <h1 className="mt-8 max-w-[14ch] text-display-2xl font-light text-ink-50 md:max-w-[16ch]">
+    <h1 className="mt-8 max-w-[14ch] text-display-2xl font-light text-ink-50 md:max-w-none md:text-[clamp(3rem,5vw,5.25rem)]">
       {lines.map((line, li) => (
         <span key={li} className={line.gold ? "text-gold-gradient block" : "block"}>
           {line.words.map((w) => {

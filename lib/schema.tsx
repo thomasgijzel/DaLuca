@@ -11,6 +11,7 @@ export function orgSchema() {
         alternateName: "DJ Sunry",
         jobTitle: "Allround DJ & producer",
         url: site.url,
+        image: `${site.url}/images/team/rick-daluca-portret.png`,
         sameAs: Object.values(site.socials),
       },
       {
@@ -20,6 +21,8 @@ export function orgSchema() {
         description: site.description,
         url: site.url,
         email: site.email,
+        logo: `${site.url}/logo/logo-allround-dj.png`,
+        image: `${site.url}/images/diensten/dj-setup-licht-geluid.png`,
         founder: { "@id": `${site.url}/#rick` },
         areaServed: { "@type": "Country", name: "Nederland" },
         makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: `DJ ${s.label}`, url: `${site.url}/${s.slug}` } })),

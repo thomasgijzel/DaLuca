@@ -188,6 +188,29 @@ export const mixes = [
   },
 ];
 
+/**
+ * Live footage in public/videos/reels (H.264, compressed). Originals live in media-bron/videos.
+ * The first clip also exists as a short silent loop for the hero.
+ */
+export const liveClips = [
+  {
+    src: "/videos/reels/live-club-01.mp4",
+    poster: "/videos/reels/live-club-01-poster.jpg",
+    loop: { src: "/videos/reels/live-club-01-loop.mp4", poster: "/videos/reels/live-club-01-loop-poster.jpg" },
+    label: "Rick draait live in een volle club met roze en blauwe lichtshow en een dansend publiek",
+    caption: "Clubavond",
+    aspect: "aspect-[9/16]",
+  },
+  {
+    src: "/videos/reels/live-02.mp4",
+    poster: "/videos/reels/live-02-poster.jpg",
+    loop: null,
+    label: "Rick achter de draaitafels, dansend met het publiek in een zaal vol gekleurd licht",
+    caption: "Achter de draaitafels",
+    aspect: "aspect-[5/6]",
+  },
+];
+
 /** Shown in the proof strip. Only with permission of the venue/organiser. */
 export const venues = ["Obstacle Run Amersfoort", "Café l'Apart", "Oebiedoebie", "Hotshot Coverband", "Bruiloften door heel NL"];
 

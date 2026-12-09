@@ -1,18 +1,27 @@
+import Image from "next/image";
 import { Reveal } from "@/components/site/reveal";
+import portrait from "@/public/images/team/rick-daluca-portret.png";
 
 export function About() {
   return (
     <section id="over" className="section border-t border-white/[0.06]">
       <div className="container-site grid items-center gap-14 md:grid-cols-12">
         <Reveal className="md:col-span-5">
-          {/* Replace with next/image portrait: /public/images/rick-portrait.avif */}
-          <div className="surface relative aspect-[4/5] overflow-hidden">
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(204_176_106/0.25),transparent_55%),radial-gradient(circle_at_80%_90%,rgb(140_115_61/0.25),transparent_50%)]" />
-            <div className="absolute inset-x-6 bottom-6 flex items-end justify-between">
+          <figure className="surface relative aspect-square overflow-hidden">
+            <Image
+              src={portrait}
+              alt="Zwart-witportret van Rick Daluca met zijn naam in goud erboven"
+              fill
+              sizes="(min-width: 768px) 40vw, 100vw"
+              placeholder="blur"
+              className="object-cover"
+            />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/90 to-transparent" />
+            <figcaption className="absolute inset-x-6 bottom-6 flex items-end justify-between">
               <span className="font-display text-7xl font-extralight text-gold-400/90">10</span>
               <span className="max-w-[12rem] text-right text-sm text-ink-300">jaar oud bij zijn eerste beat, als DJ Sunry</span>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7" delay={0.1}>
           <p className="eyebrow">07 — Over Rick</p>

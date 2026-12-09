@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick Daluca herontwerp</title>
+<meta name="claude:search" content="Herontwerpvoorstel voor de website van een allround DJ: analyse van de huidige site, nieuwe sitemap, navigatie, homepage-wireframe, volledige teksten, design system, SEO en conversieplan. Donkere pagina in zwart en goud met een sitemapdiagram, kleurstalen en typografievoorbeelden. Ook te zien als website-strategie, UX-voorstel of brandguide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE document for a client: confident, calm, premium; conclusion first
+   IDEA the redesign proposal reads like the new site itself: same gold, black and Jost
+   PICTURE before/after sitemap: today's 2 pages vs the new 14-route structure, conversion goal marked
+   COLOUR warm black ground, warm white ink, logo gold #CCB06A as the only accent
+   TYPE Jost light display + Inter text
+   LAYOUT title and conclusion across the top, sitemap band full width beneath; phone stacks */
+:root{color-scheme:dark;--bg:#0a0a09;--bg2:#111110;--bg3:#1a1918;--line:rgb(255 255 255/.09);--ink:#f5f2ea;--ink2:#b4afa6;--ink3:#8a867e;--gold:#ccb06a;--gold2:#eadbb0;--gold3:#8c733d;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+h3{font-size:21px;font-weight:400;margin:28px 0 10px}
+p{margin:0 0 14px;max-width:70ch;text-wrap:pretty}
+a{color:var(--gold)}
+code{font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--gold2);overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:62ch}
+.muted{color:var(--ink3);font-size:14px}
+.gold{color:var(--gold)}
+/* top */
+.top{padding:clamp(28px,5vw,64px) max(5vw,16px) 0;background:radial-gradient(ellipse 70% 90% at 85% -10%,rgb(204 176 106/.2),transparent 60%)}
+.brand{font-family:Jost,sans-serif;font-weight:300;letter-spacing:.2em;color:var(--gold);font-size:15px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:36px}
+.ask{border-left:2px solid var(--gold);padding:4px 0 4px 18px;color:var(--ink2)}
+.ask strong{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--bg);padding:16px 18px}
+.facts b{display:block;font:300 34px/1 Jost,sans-serif;color:var(--gold)}
+.facts span{font-size:14px;color:var(--ink2)}
+/* sitemap picture */
+.map{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:14px;padding-bottom:clamp(32px,5vw,64px)}
+.col{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg2)}
+.col h3{margin:0 0 14px;font-size:17px;color:var(--ink2)}
+.node{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px;background:var(--bg)}
+.node small{color:var(--ink3);font-size:13px;white-space:nowrap}
+.node.bad{border-color:rgb(248 113 113/.4)}
+.node.bad small{color:var(--red)}
+.node.root{border-color:var(--gold);background:rgb(204 176 106/.08)}
+.node.goal{background:var(--gold);color:#0a0a09;border-color:var(--gold);font-weight:500}
+.node.goal small{color:#3a3020}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tree h4{margin:6px 0 10px;font:500 13px/1.3 Inter,sans-serif;color:var(--gold)}
+/* nav row */
+.toc{position:sticky;top:0;z-index:5;background:rgb(10 10 9/.88);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.toc .scroll{display:flex;gap:4px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.toc a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;min-height:36px}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);background:var(--bg3)}
+.scroll{overflow-x:auto}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}
+th{text-align:left;font-weight:500;color:var(--ink3);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg2)}
+ul,ol{padding-left:20px;margin:0 0 14px;color:var(--ink2)}
+li{margin-bottom:6px;max-width:70ch}
+li b,li strong{color:var(--ink);font-weight:500}
+pre{overflow-x:auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;font:13px/1.45 ui-monospace,Menlo,monospace;color:var(--ink2);margin:0 0 18px}
+/* copy blocks */
+.copy{display:grid;gap:12px}
+.copy .card h3{margin-top:0;font-size:15px;font-family:Inter,sans-serif;color:var(--gold);font-weight:500;letter-spacing:0}
+.copy .card .h{font:300 clamp(22px,2.4vw,30px)/1.15 Jost,sans-serif;color:var(--ink);margin:0 0 10px;letter-spacing:-.01em}
+.warn{border:1px solid rgb(204 176 106/.4);background:rgb(204 176 106/.07);border-radius:12px;padding:12px 16px;color:var(--ink2);font-size:15px;margin-top:10px}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 24px}
+.sw div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.sw i{display:block;height:64px}
+.sw p{margin:0;padding:10px 12px;font-size:13px;color:var(--ink2);line-height:1.4}
+.sw p b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.spec{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg2);margin-bottom:12px}
+.spec .d{font:300 clamp(34px,6vw,72px)/1 Jost,sans-serif;letter-spacing:-.035em}
+.spec .d span{background:linear-gradient(135deg,#eadbb0,#ccb06a 45%,#8c733d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font:500 15px Inter,sans-serif;border:1px solid var(--line)}
+.btn.p{background:var(--gold);color:#0a0a09;border-color:var(--gold)}
+.btn.s{background:rgb(255 255 255/.04);color:var(--ink)}
+.checks li::marker{content:"☐  ";color:var(--gold)}
+footer{padding:40px max(5vw,16px) 56px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+@media(max-width:860px){.hgrid,.map,.two{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tree{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--ink3)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">RICK DALUCA</div>
+    <div class="hgrid">
+      <div>
+        <h1>Van visitekaartje naar boekingsmachine</h1>
+        <p class="lead" style="margin-top:18px">Herontwerp van rickdaluca.nl voor 2027. Niet gemoderniseerd, maar opnieuw opgebouwd rond één doel: dat een bruidspaar, eventmanager of jarige die Rick nog niet kent, binnen een minuut een aanvraag doet.</p>
+      </div>
+      <div>
+        <p class="ask"><strong>Conclusie.</strong> De huidige site heeft geen enkele boekingsroute, het e-mailadres op de contactpagina klopt niet, en er zijn geen dienstpagina's om op gevonden te worden. Het voorstel: 4 dienstpagina's, één consistente actie "Check beschikbaarheid", een formulier in drie stappen, en een premium zwart-goud design system. Het staat gebouwd klaar in Next.js.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>2</b><span>pagina's op de huidige site</span></div>
+      <div><b>0</b><span>formulieren of boekingsroutes</span></div>
+      <div><b>12</b><span>gevonden problemen</span></div>
+      <div><b>14</b><span>routes in de nieuwe sitemap</span></div>
+      <div><b>9,4:1</b><span>contrast van goud op zwart (AAA)</span></div>
+    </div>
+
+    <div class="map" aria-label="Sitemap: nu en nieuw">
+      <div class="col">
+        <h3>Nu</h3>
+        <div class="node">Home <small>1 lange pagina</small></div>
+        <div class="node bad">Contact <small>gmail..com</small></div>
+        <div class="node bad">Voorbeeld-pagina <small>WordPress-rest</small></div>
+        <p class="muted" style="margin-top:12px">Instagram-feed met 19 posts als grootste blok. Geen diensten, prijzen, reviews of formulier.</p>
+      </div>
+      <div class="col">
+        <h3>Nieuw</h3>
+        <div class="node root">Home <small>conversie-hub</small></div>
+        <div class="tree">
+          <div>
+            <h4>Boeken voor</h4>
+            <div class="node">Bruiloft <small>hoogste waarde</small></div>
+            <div class="node">Bedrijfsfeest</div>
+            <div class="node">Verjaardag &amp; privé</div>
+            <div class="node">Club &amp; events</div>
+          </div>
+          <div>
+            <h4>Vertrouwen</h4>
+            <div class="node">Pakketten</div>
+            <div class="node">Muziek</div>
+            <div class="node">Over Rick</div>
+            <div class="node">Reviews</div>
+            <div class="node">Veelgestelde vragen</div>
+          </div>
+          <div>
+            <h4>Actie</h4>
+            <div class="node goal">Boeken <small>doel</small></div>
+            <div class="node">Bedankt</div>
+            <div class="node">Presskit</div>
+            <div class="node">Privacy · Voorwaarden</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Inhoud"><div class="scroll">
+  <a href="#analyse">Analyse</a><a href="#sitemap">Sitemap</a><a href="#navigatie">Navigatie</a><a href="#wireframe">Wireframe</a><a href="#teksten">Teksten</a><a href="#design">Design system</a><a href="#mobiel">Mobiel</a><a href="#seo">SEO</a><a href="#conversie">Conversie</a><a href="#stack">Tech-stack</a><a href="#code">Code</a><a href="#todo">Aan te leveren</a>
+</div></nav>
+
+<main>
+<section class="band" id="analyse"><div class="wrap">
+  <h2>De huidige site overtuigt alleen wie Rick al kent</h2>
+  <p>Geanalyseerd in december 2026: een WordPress 7.2-site met Home en Contact, lettertypen Poppins en Inter, accent <code>#DCA54A</code> op bijna zwart. De homepage loopt van een fullscreen foto via "Allround DJ &amp; producer", "About me" en "DJ &amp; producer" naar een Instagram-feed met 19 posts.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Probleem</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td>Geen boekingsflow; alleen een e-mailadres in lopende tekst</td><td>Kritiek: elke aanvraag kost de bezoeker moeite</td></tr>
+      <tr><td>Op Contact staat <code>djrickdaluca@gmail..com</code> (dubbele punt)</td><td>Kritiek: mails komen niet aan</td></tr>
+      <tr><td>SoundCloud-link wijst naar <code>souncloud.com</code></td><td>Kapotte link, minder vertrouwen</td></tr>
+      <tr><td>WordPress-voorbeeldpagina live en in het menu</td><td>Onprofessionele indruk, SEO-ruis</td></tr>
+      <tr><td>Geen dienstpagina's (bruiloft, bedrijfsfeest, verjaardag)</td><td>Onvindbaar op zoekwoorden met koopintentie</td></tr>
+      <tr><td>Geen meta-description, geen schema.org, twee H1's op Contact, logo zonder alt-tekst</td><td>Zwakke weergave in Google, geen rich results</td></tr>
+      <tr><td>19 Instagram-afbeeldingen rechtstreeks van Meta geladen, deels <code>.heic</code></td><td>Trage laadtijd, verspringende layout, AVG-risico</td></tr>
+      <tr><td>Geen reviews, cijfers of referenties</td><td>Een bruidspaar boekt geen onbekende DJ zonder bewijs</td></tr>
+      <tr><td>Geen prijsindicatie of pakketten</td><td>Afhakers, of aanvragen die niet passen</td></tr>
+      <tr><td>Gmail-adres als zakelijk contact</td><td>Minder premium dan <code>boekingen@rickdaluca.nl</code></td></tr>
+      <tr><td>Eigen DJ-show met licht en geluid (tot ±100 personen) staat alleen op Instagram</td><td>Sterkste verkoopargument ontbreekt</td></tr>
+      <tr><td>Mixes alleen bereikbaar via externe iconen</td><td>Beste kwaliteitsbewijs blijft onzichtbaar</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Doelgroepen, op volgorde van omzetwaarde</h3>
+  <div class="two">
+    <ol>
+      <li><b>Bruidsparen</b> (25–38): zoeken 6–18 maanden vooruit, vergelijken 3–5 DJ's, beslissen op vertrouwen, persoonlijk contact en prijs.</li>
+      <li><b>Zakelijk</b> (HR, office managers, eventbureaus): kerstborrels en personeelsfeesten; willen snelheid, een duidelijke offerte en betrouwbaarheid.</li>
+    </ol>
+    <ol start="3">
+      <li><b>Particulier</b> (verjaardag, jubileum, tuinfeest): impulsiever, prijsgevoelig, mobiel.</li>
+      <li><b>Clubs, horeca en promotors</b>: willen een sound, mixes en een presskit.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="sitemap"><div class="wrap two">
+  <div>
+    <h2>Een sitemap die volgt hoe kopers zoeken</h2>
+    <p>Elke gelegenheid krijgt een eigen pagina met eigen zoekwoord. Pakketten, muziek en reviews bouwen vertrouwen op; alles leidt naar <code>/boeken</code>.</p>
+    <p><b class="gold">Weg:</b> <code>/contact</code> gaat met een 301 naar <code>/boeken</code>; <code>/voorbeeld-pagina</code> krijgt een 410.</p>
+    <p><b class="gold">Fase 2:</b> pagina's per regio (<code>/regio/amersfoort</code> enz.), pas zodra er per stad echte referenties zijn. Geen dunne doorway-pagina's.</p>
+  </div>
+<pre>/                       Home (conversie-hub)
+├── /bruiloft-dj        Bruiloften        ★ hoogste waarde
+├── /bedrijfsfeest-dj   Bedrijfsfeesten, kerstborrels
+├── /feest-dj           Verjaardagen, privéfeesten
+├── /club-en-events     Clubs, horeca, festivals
+├── /pakketten          Show, licht &amp; geluid, prijzen
+├── /muziek             Mixes, sets, producties
+├── /over-rick          DJ Sunry → Rick Daluca
+├── /reviews            Google + direct
+├── /veelgestelde-vragen  FAQPage-schema
+├── /boeken             Formulier, 3 stappen  ★ doel
+│   └── /boeken/bedankt   Volgende stappen
+├── /presskit           Bio, foto's, rider
+├── /privacy
+└── /algemene-voorwaarden</pre>
+</div></section>
+
+<section class="band" id="navigatie"><div class="wrap">
+  <h2>Navigatie in "voor welk feest", niet in "welke pagina's"</h2>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Desktop</h3>
+      <ul>
+        <li>Sticky header van 64 px, transparant boven de hero, glas bij scrollen.</li>
+        <li>Menu: <b>Boeken voor ▾</b> · Pakketten · Muziek · Over · Reviews.</li>
+        <li>"Boeken voor" opent een mega-menu met vier kaarten (titel + één zin) in plaats van een kale dropdown.</li>
+        <li>Rechts altijd de gouden knop <b>Check beschikbaarheid</b>: het enige gevulde element in de header.</li>
+        <li><code>⌘K</code> opent een zoekpalet voor FAQ, pagina's en mixes (fase 2).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Mobiel en footer</h3>
+      <ul>
+        <li>Header van 56 px: logo en een gouden <b>Boeken</b>-knop, dus het menu-icoon is niet de enige ingang.</li>
+        <li>Menu als fullscreen sheet met tap-targets van minstens 48 px; feesttypen bovenaan.</li>
+        <li>Sticky balk onderin, binnen duimbereik: WhatsApp of e-mail + Check beschikbaarheid.</li>
+        <li>Footer met vier kolommen: Boeken voor · Info · Contact · merk en socials.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="wireframe"><div class="wrap two">
+  <div>
+    <h2>Homepage in elf secties</h2>
+    <p>Van belofte via keuze en bewijs naar actie. Elke sectie beantwoordt de volgende vraag van een twijfelende koper.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Verouderd</th><th>Nieuw</th></tr></thead>
+      <tbody>
+        <tr><td>Foto met een enorme naam</td><td>Propositie als H1; de naam staat al in het logo</td></tr>
+        <tr><td>Social-iconen in de hero</td><td>Eén actie en één muziekknop; socials in de footer</td></tr>
+        <tr><td>Instagram-feed met 19 posts</td><td>Zes gecureerde, zelfgehoste beelden</td></tr>
+        <tr><td>"Mail mij gerust" in de tekst</td><td>Formulier in drie stappen, WhatsApp, datumcheck</td></tr>
+        <tr><td>"ABOUT ME" in caps, in het Engels</td><td>Nederlands verhaal, lager op de pagina</td></tr>
+        <tr><td>Opsomming in een gecentreerde kaart</td><td>Bento-grid en kolommen met hiërarchie</td></tr>
+        <tr><td>Externe links naar Mixcloud</td><td>Mixkaarten op de pagina zelf</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+<pre>┌──────────────────────────────────────┐
+│ NAV  logo · Boeken voor ▾ … [CTA]    │
+├──────────────────────────────────────┤
+│ 01 HERO  100svh, licht + equalizer   │
+│   ● Nu te boeken voor 2027           │
+│   De dansvloer vol.                  │
+│   Van eerste dans tot laatste plaat. │
+│   [Check beschikbaarheid] [▶ Set]    │
+├──────────────────────────────────────┤
+│ 02 PROOF  marquee van locaties       │
+├──────────────────────────────────────┤
+│ 03 KIES JE FEEST  bento, 4 kaarten   │
+├──────────────────────────────────────┤
+│ 04 WAAROM RICK  3 kolommen           │
+├──────────────────────────────────────┤
+│ 05 HOE HET WERKT  4 stappen          │
+├──────────────────────────────────────┤
+│ 06 PAKKETTEN  3 tiers, midden goud   │
+├──────────────────────────────────────┤
+│ 07 HOOR HET ZELF  3 mixkaarten       │
+├──────────────────────────────────────┤
+│ 08 REVIEWS  alleen echte             │
+├──────────────────────────────────────┤
+│ 09 OVER RICK  portret | verhaal      │
+├──────────────────────────────────────┤
+│ 10 FAQ  accordion, 6 vragen          │
+├──────────────────────────────────────┤
+│ 11 FINAL CTA  datum + type → boeken  │
+├──────────────────────────────────────┤
+│ FOOTER                               │
+└──────────────────────────────────────┘</pre>
+</div></section>
+
+<section class="band" id="teksten"><div class="wrap">
+  <h2>De teksten, klaar om te plaatsen</h2>
+  <p>Tone of voice: zelfverzekerd, warm, direct. Je-vorm, korte zinnen, geen uitroeptekens in koppen. Nederlands; genrenamen blijven Engels.</p>
+  <div class="copy">
+    <div class="card"><h3>Hero</h3>
+      <p class="h">De dansvloer vol. Van eerste dans tot laatste plaat.</p>
+      <p>Allround DJ &amp; producer voor bruiloften, bedrijfsfeesten en events. Ik lees de zaal, stem elke set af op jouw publiek en neem desgewenst mijn eigen licht en geluid mee.</p>
+      <p class="muted">Label: Nu te boeken voor 2027 · Knoppen: Check beschikbaarheid / Luister een set · Regel: Bruiloften · Bedrijfsfeesten · Clubs &amp; festivals · Eigen show tot ±100 gasten</p>
+    </div>
+    <div class="card"><h3>Proof strip</h3>
+      <p>Gedraaid bij o.a.: Obstacle Run Amersfoort · Café l'Apart · Oebiedoebie · samen met Hotshot Coverband. <span class="muted">Alleen tonen met toestemming.</span></p>
+    </div>
+    <div class="card"><h3>Kies je feest</h3>
+      <p class="h">Elk feest vraagt om een andere avond.</p>
+      <p>Een bruiloft is geen bedrijfsborrel, en een verjaardag geen clubnacht. Kies je gelegenheid en zie hoe ik het aanpak.</p>
+      <ul>
+        <li><b>Bruiloft: van ceremonie tot afterparty.</b> Muziek op maat, een persoonlijk kennismakingsgesprek en een knallende afsluiting.</li>
+        <li><b>Bedrijfsfeest: borrel tot dansvloer.</b> Van lounge bij binnenkomst tot volle dansvloer. Strak geregeld, op factuur.</li>
+        <li><b>Verjaardag &amp; privé: je eigen feest, compleet geregeld.</b> DJ, licht en geluid voor tot ±100 gasten, in één boeking.</li>
+        <li><b>Club &amp; events: Tech, Latin &amp; Afro House.</b> Energieke sets voor clubs, kroegen en festivals.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Waarom Rick</h3>
+      <p class="h">Geen playlist. Een avond die klopt.</p>
+      <ul>
+        <li><b>Leest de zaal.</b> Ik draai geen vast lijstje af, ik kijk wie er staat. Guilty pleasures, 90's, de hits van nu of een stevige clubbanger: ik schakel op het juiste moment.</li>
+        <li><b>Eigen show, licht &amp; geluid.</b> Compleet pakket voor feesten tot ongeveer 100 personen. Groter? Dan schaal ik op met extra licht, geluid en effecten.</li>
+        <li><b>Producer sinds mijn tiende.</b> Als DJ Sunry maakte ik mijn eerste beats. Eigen edits en remixes zorgen voor momenten die je nergens anders hoort.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Hoe het werkt</h3>
+      <p class="h">Van aanvraag tot afterparty, in vier stappen.</p>
+      <ol>
+        <li><b>Aanvraag:</b> vul je datum en type feest in. Binnen 24 uur heb je persoonlijk antwoord.</li>
+        <li><b>Kennismaking:</b> we bellen of spreken af. Ik wil weten wie jullie zijn en waar jullie op dansen.</li>
+        <li><b>Muziek op maat:</b> je deelt je must-plays en do-not-plays via een gedeelde lijst.</li>
+        <li><b>Het feest:</b> ik bouw op, test en zorg dat alles klopt. Jij hoeft alleen te genieten.</li>
+      </ol>
+    </div>
+    <div class="card"><h3>Pakketten</h3>
+      <p class="h">Helder geregeld. Geen verrassingen.</p>
+      <ul>
+        <li><b>DJ:</b> ik draai op jouw locatie met de aanwezige installatie.</li>
+        <li><b>DJ + Show (meest gekozen):</b> DJ, geluid en lichtshow voor tot ±100 gasten. Op- en afbouw inbegrepen.</li>
+        <li><b>Op maat:</b> groter evenement, extra licht, rook en effecten, of samen met een live band.</li>
+      </ul>
+      <p class="muted">Elk pakket: persoonlijk voorgesprek · muziekwensenlijst · reiskosten binnen 50 km inbegrepen.</p>
+      <p class="warn">Prijzen staan nu op "Op aanvraag". Rick vult "vanaf"-prijzen in: die filteren ongeschikte aanvragen en wekken vertrouwen.</p>
+    </div>
+    <div class="card"><h3>Hoor het zelf</h3>
+      <p class="h">Hoor wat je krijgt.</p>
+      <p>Mijn specialiteit: Tech House, Latin House en Moombahton. Maar op een bruiloft draai ik net zo makkelijk de grootste meezingers.</p>
+      <p class="muted">Mixes: Echoes of Ibiza 1 (club, tech, latin &amp; afro house) · Latin House Heat · Oebiedoebie live</p>
+    </div>
+    <div class="card"><h3>Reviews</h3>
+      <p class="h">Wat anderen zeggen.</p>
+      <p>Alleen echte reviews, uit Google of schriftelijk met toestemming. De sectie blijft verborgen tot ze er zijn.</p>
+    </div>
+    <div class="card"><h3>Over Rick</h3>
+      <p class="h">Begonnen als DJ Sunry. Nooit meer gestopt.</p>
+      <p>Op mijn tiende maakte ik mijn eerste beats onder de naam DJ Sunry. Jaren later is die liefde voor muziek alleen maar gegroeid. Tegenwoordig sta ik als Rick Daluca achter de draaitafels: op bruiloften, bedrijfsfeesten, in clubs en op festivals. Daarnaast produceer ik nog altijd: EDM, Moombahton, Tech en Latin House. Die tracks en edits neem ik mee in mijn sets, voor een vibe die je nergens anders hoort.</p>
+    </div>
+    <div class="card"><h3>Veelgestelde vragen</h3>
+      <ul>
+        <li><b>Hoe ver van tevoren moet ik boeken?</b> Voor bruiloften in het hoogseizoen (mei–september) adviseer ik 9 tot 12 maanden. Voor andere feesten is 4 tot 8 weken vaak genoeg. Last-minute? Vraag het gerust na.</li>
+        <li><b>Neem je zelf geluid en licht mee?</b> Ja. Mijn eigen DJ-show is geschikt voor feesten tot ongeveer 100 personen. Voor grotere zalen schaal ik op.</li>
+        <li><b>Kunnen we zelf nummers aanvragen?</b> Zeker. Je krijgt een gedeelde lijst voor must-plays en do-not-plays, en gasten kunnen verzoekjes doen.</li>
+        <li><b>Draai je ook samen met een band of zanger?</b> Ja, ik werk regelmatig samen met live acts, zoals Hotshot Coverband, en sluit de avond af met een DJ-set.</li>
+        <li><b>Wat kost een DJ?</b> Dat hangt af van duur, locatie en pakket. Bekijk de pakketten of vraag een vrijblijvende offerte aan.</li>
+        <li><b>Welke muziek draai je?</b> Alles wat je publiek laat dansen, van guilty pleasures en 90's tot de nieuwste clubtracks. Specialiteit: Tech House, Latin House en Moombahton.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Afsluitende actie</h3>
+      <p class="h">Is jouw datum nog vrij?</p>
+      <p>Check het in 30 seconden. Vrijblijvend, en binnen 24 uur persoonlijk antwoord.</p>
+      <p class="muted">Inline: datum · type feest · Check → opent /boeken met beide velden ingevuld.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+  <h2>Design system: zwart als podium, goud als schaarste</h2>
+  <p>Het goud is gemeten uit het logo. Het komt alleen terug op knoppen, accenten en focus, zodat het premium blijft. Schaduwen zijn vervangen door fijne randen met een binnenlicht.</p>
+  <h3>Kleuren</h3>
+  <div class="sw" id="sw"></div>
+  <p class="muted">Contrast op ink-950: ink-50 17,7:1 · ink-300 9,1:1 · gold-400 9,4:1 · ink-400 5,5:1 (alleen ≥ 18 px). Zwarte tekst op goud: 9,4:1.</p>
+
+  <h3>Typografie</h3>
+  <div class="spec">
+    <div class="d">De dansvloer vol. <span>Laatste plaat.</span></div>
+    <p class="muted" style="margin-top:14px">Jost 300 · tracking −0,035 em · clamp(3rem, 8vw, 7.5rem). Jost sluit aan bij de dunne geometrische letters van het logo; Inter voor tekst en interface.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Token</th><th>Grootte</th><th>Regelhoogte</th><th>Gebruik</th></tr></thead>
+    <tbody id="type"></tbody>
+  </table></div>
+
+  <div class="two">
+    <div>
+      <h3>Spacing en layout</h3>
+      <ul>
+        <li>Basis 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192.</li>
+        <li>Sectie-padding 96 / 128 / 160 px (mobiel / tablet / desktop).</li>
+        <li>Container max. 1280 px; gutters 20 / 32 / 48 px.</li>
+        <li>Grid 4 / 8 / 12 kolommen, gap 16–24 px.</li>
+        <li>Radius 8 · 12 · 16 · 24 · rond. Knoppen zijn pillen.</li>
+        <li>Tekstbreedte max. 65 tekens; nooit tekst kleiner dan 14 px.</li>
+      </ul>
+      <h3>Beweging</h3>
+      <ul>
+        <li>150 · 250 · 500 · 800 ms, altijd expo-out <code>cubic-bezier(.16,1,.3,1)</code>.</li>
+        <li>Koppen onthullen per woord, secties komen 16 px omhoog in beeld, kaarten krijgen een gouden gloed die de cursor volgt.</li>
+        <li>Alleen transform en opacity; bij "minder beweging" alles uit of alleen fade.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Componenten</h3>
+      <div class="btns"><span class="btn p">Check beschikbaarheid →</span><span class="btn s">▶ Luister een set</span></div>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Component</th><th>Specificatie</th></tr></thead>
+        <tbody id="comp"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="mobiel"><div class="wrap two">
+  <div>
+    <h2>Mobiel eerst, duim als uitgangspunt</h2>
+    <ol>
+      <li>Gebouwd vanaf mobiel; elke breakpoint is een toevoeging.</li>
+      <li>De hoofdactie staat in een balk onderin, die verschijnt na 60% van de hero.</li>
+      <li>Hero op <code>100svh</code>, zodat de adresbalk niets laat verspringen. Video alleen op brede schermen zonder databesparing, anders een lichte poster.</li>
+      <li>Tap-targets van minstens 48 × 48 px met 8 px ertussen.</li>
+      <li>Formulier: één onderwerp per stap, juiste toetsenborden en autofill, native datumkiezer.</li>
+    </ol>
+  </div>
+  <div>
+    <ol start="6">
+      <li>De bento-grid wordt een veegbare carrousel waarin de volgende kaart al zichtbaar is.</li>
+      <li>Budget op 4G: LCP &lt; 1,8 s · INP &lt; 150 ms · CLS &lt; 0,05 · JS &lt; 90 kB op Home.</li>
+      <li>Lettertypen zelfgehost via <code>next/font</code>, zonder verspringen.</li>
+      <li>Afbeeldingen als AVIF/WebP met formaat per scherm en blur-placeholder.</li>
+      <li>Ruimte voor de iPhone-thuisbalk via safe-area-insets.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="seo"><div class="wrap">
+  <h2>SEO: elke pagina één zoekintentie</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Pagina</th><th>Primair zoekwoord</th><th>Secundair</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code></td><td>allround DJ</td><td>DJ boeken, feest DJ, DJ met licht en geluid</td></tr>
+      <tr><td><code>/bruiloft-dj</code></td><td>DJ bruiloft</td><td>trouw DJ, bruiloft DJ boeken, DJ huwelijk prijs</td></tr>
+      <tr><td><code>/bedrijfsfeest-dj</code></td><td>DJ bedrijfsfeest</td><td>DJ kerstborrel, DJ personeelsfeest</td></tr>
+      <tr><td><code>/feest-dj</code></td><td>DJ verjaardag</td><td>DJ huren feest, DJ met geluidsset</td></tr>
+      <tr><td><code>/club-en-events</code></td><td>tech house DJ</td><td>latin house DJ, moombahton DJ</td></tr>
+      <tr><td><code>/pakketten</code></td><td>DJ huren prijs</td><td>wat kost een DJ</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <ul>
+      <li><b>Metadata per route:</b> unieke title (≤ 60 tekens) en description (≤ 155), canonical, gegenereerde deelafbeelding.</li>
+      <li><b>Schema.org:</b> Person en EntertainmentBusiness op Home, Service per dienst, FAQPage, BreadcrumbList; AggregateRating alleen met echte reviews.</li>
+      <li><b>Structuur:</b> precies één H1 per pagina, automatische sitemap.xml en robots.txt.</li>
+    </ul>
+    <ul>
+      <li><b>Google Bedrijfsprofiel</b> claimen en actief om reviews vragen: de grootste lokale hefboom.</li>
+      <li><b>Regiozoekwoorden</b> pas na bevestiging van het werkgebied.</li>
+      <li><b>Fase 2-content:</b> "50 bruiloftnummers die altijd werken", "Openingsdans-ideeën 2027", "Checklist DJ boeken".</li>
+      <li><b>Titels:</b> "Bruiloft DJ boeken | Muziek op maat — Rick Daluca".</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="conversie"><div class="wrap">
+  <h2>Conversie: één actie, zo laag mogelijke drempel</h2>
+  <div class="two">
+    <ol>
+      <li><b>Eén hoofdactie</b> op de hele site: Check beschikbaarheid. Zelfde tekst, kleur en plek.</li>
+      <li><b>Formulier in drie stappen:</b> datum en type, dan locatie en gasten, dan contact. Met voortgangsbalk.</li>
+      <li><b>Datumcheck</b> in de hero en onderaan, die de velden meeneemt naar het formulier.</li>
+      <li><b>WhatsApp</b> als tweede kanaal; veel bruidsparen appen liever.</li>
+      <li><b>Eerlijke schaarste</b> ("nog X zaterdagen vrij") alleen als het klopt.</li>
+      <li><b>Reactiebelofte</b> "binnen 24 uur persoonlijk antwoord" bij elke actie.</li>
+      <li><b>Vanaf-prijzen</b> die filteren en vertrouwen wekken.</li>
+    </ol>
+    <ol start="8">
+      <li><b>Reviews op beslismomenten:</b> onder de pakketten en naast het formulier.</li>
+      <li><b>Muziek als bewijs:</b> mixkaarten houden bezoekers langer vast.</li>
+      <li><b>Geen pop-ups;</b> de vaste balk en de slotsectie doen het werk.</li>
+      <li><b>Bedankpagina</b> met vervolgstappen en een conversie-event.</li>
+      <li><b>Meten zonder cookies:</b> Vercel Analytics of Plausible, events voor klik, stap, verzending, WhatsApp en afspelen; daarna A/B-testen van de kop.</li>
+      <li><b>Domeinmail</b> <code>boekingen@rickdaluca.nl</code> in plaats van Gmail.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="stack"><div class="wrap">
+  <h2>Tech-stack: snel, toegankelijk, zonder lock-in</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Laag</th><th>Keuze</th><th>Waarom</th></tr></thead>
+    <tbody id="stk"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="code"><div class="wrap two">
+  <div>
+    <h2>Al gebouwd in Next.js</h2>
+    <p>Het voorstel staat werkend klaar: homepage met elf secties, vier dienstpagina's, het boekingsformulier met validatie op de server, sitemap, robots, structured data en deelafbeelding. Getest op desktop en mobiel; de build slaagt.</p>
+    <p>Alle teksten staan in één bestand, <code>content/site.ts</code>, zodat ze later zonder code te wijzigen zijn of naar een CMS kunnen.</p>
+  </div>
+<pre>app/
+  layout.tsx          fonts, metadata, nav, footer
+  page.tsx            homepage
+  [service]/page.tsx  4 dienstpagina's
+  boeken/             formulier + server action
+  sitemap.ts · robots.ts · opengraph-image.tsx
+components/
+  ui/        button, badge, accordion, input
+  site/      nav, footer, mobiele balk
+  sections/  hero … final-cta
+content/site.ts       alle copy en data</pre>
+</div></section>
+
+<section class="band" id="todo"><div class="wrap">
+  <h2>Wat Rick nog aanlevert vóór livegang</h2>
+  <div class="two">
+    <ul class="checks">
+      <li>Prijzen of vanaf-prijzen per pakket</li>
+      <li>3–10 echte reviews met toestemming (naam + gelegenheid)</li>
+      <li>Foto's en een hero-video van 8–12 s zonder geluid</li>
+      <li>Logo als SVG</li>
+    </ul>
+    <ul class="checks">
+      <li>Werkgebied en reiskostenbeleid</li>
+      <li>Telefoonnummer voor WhatsApp en KvK-nummer</li>
+      <li>Toestemming om locaties als referentie te noemen</li>
+      <li>Exacte Mixcloud-link per mix</li>
+    </ul>
+  </div>
+  <p class="muted">Technisch nog open: het formulier koppelen aan e-mail (Resend) en spamfilter (Turnstile), daarna live op Vercel.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Herontwerpvoorstel rickdaluca.nl · december 2026</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors=[["ink-950","#0A0A09","Achtergrond"],["ink-900","#111110","Secties, kaarten"],["ink-800","#1A1918","Verhoogde kaart"],["ink-600","#3A3835","Randen"],["ink-400","#8A867E","Tertiaire tekst"],["ink-300","#B4AFA6","Secundaire tekst"],["ink-50","#F5F2EA","Primaire tekst"],["gold-200","#EADBB0","Gradient-licht"],["gold-300","#DCC58B","Hover op goud"],["gold-400","#CCB06A","Merkgoud, knoppen"],["gold-500","#B39552","Ingedrukt"],["gold-600","#8C733D","Goud op licht"],["success","#4ADE80","Beschikbaar"],["danger","#F87171","Fouten"]];
+document.getElementById('sw').innerHTML=colors.map(([n,h,u])=>`<div><i style="background:${h}"></i><p><b>${esc(n)}</b>${esc(h)} · ${esc(u)}</p></div>`).join('');
+const type=[["display-2xl","clamp(3rem, 8vw, 7.5rem)","0,95","Hero-H1"],["display-xl","clamp(2.5rem, 5.5vw, 5rem)","1,0","Grote sectiekop"],["display-lg","clamp(2rem, 4vw, 3.5rem)","1,05","Sectiekop"],["heading","clamp(1.375rem, 2vw, 1.75rem)","1,2","Kaartkop"],["lead","clamp(1.125rem, 1.4vw, 1.375rem)","1,5","Intro"],["body","16 px","1,65","Lopende tekst"],["small","14 px","1,5","Meta"]];
+document.getElementById('type').innerHTML=type.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const comp=[["Button","Goud, glas, ghost, link · 36 / 44 / 52 px · pil · pijl schuift op hover · gouden focusring"],["Badge","Status met pulserende stip, outline, goud"],["Card","Default, bento, feature, pricing · gloed volgt de cursor"],["Section header","Label, H2 en intro, links uitgelijnd"],["Nav","Desktop, mega-menu, mobiele sheet, onderbalk · glas bij scrollen"],["Accordion","FAQ op Radix, met hoogte-animatie"],["Form","48 px velden, label altijd zichtbaar, stappenbalk"],["Marquee","Logo-strip, pauzeert bij hover en minder beweging"],["Mixkaart","Equalizer met afspeelknop, opent Mixcloud"],["Testimonial","Groot en compact · naam, gelegenheid, bron"]];
+document.getElementById('comp').innerHTML=comp.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const stk=[["Framework","Next.js 16, App Router","Statisch waar het kan, server actions voor formulieren, sterke SEO"],["Styling","Tailwind CSS v4","Design tokens als CSS-variabelen, geen runtime"],["Componenten","shadcn/ui op Radix","Toegankelijk, eigen code, geen lock-in"],["Animatie","Motion + CSS","Gestaffelde reveals, respecteert minder beweging"],["Iconen","lucide-react","Klein en consistent"],["Fonts","next/font: Jost, Inter","Zelfgehost, zonder verspringen"],["Formulieren","Server action + zod","Validatie op client én server"],["E-mail","Resend + React Email","Bevestiging aan klant, melding aan Rick"],["Content","content/site.ts, later Sanity of Payload","Rick past zelf reviews, mixes en beschikbaarheid aan"],["Hosting","Vercel","Snel in Europa, beeldoptimalisatie, previews"],["Analytics","Vercel Analytics of Plausible","Zonder cookies, dus geen cookiebanner"],["Spam","Cloudflare Turnstile + honeypot","Onzichtbaar en AVG-vriendelijk"],["Agenda (fase 2)","Cal.com","Kennismaking direct inplannen"]];
+document.getElementById('stk').innerHTML=stk.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>

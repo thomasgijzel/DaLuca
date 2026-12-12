@@ -174,17 +174,17 @@ export const mixes = [
   {
     title: "Echoes of Ibiza 1",
     genre: "Club · Tech · Latin · Afro House",
-    url: "https://www.mixcloud.com/rickdaluca/",
+    url: "https://www.mixcloud.com/RickDaluca/rick-daluca-nl-echoes-of-ibiza-1/",
   },
   {
-    title: "Latin House Heat",
-    genre: "Latin House",
-    url: "https://www.mixcloud.com/rickdaluca/",
+    title: "After the Band: Wedding Finale",
+    genre: "Bruiloft · Afterparty",
+    url: "https://www.mixcloud.com/RickDaluca/rick-daluca-after-the-band-the-wedding-finale-04-07-2025-read-discription/",
   },
   {
-    title: "Oebiedoebie live",
-    genre: "Allround · Party",
-    url: "https://www.mixcloud.com/rickdaluca/",
+    title: "Birthday Give-away 2K24",
+    genre: "Verjaardag · Party",
+    url: "https://www.mixcloud.com/RickDaluca/rick-daluca-birthday-give-away-2k24/",
   },
 ];
 

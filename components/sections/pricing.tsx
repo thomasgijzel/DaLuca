@@ -17,7 +17,7 @@ export function Pricing() {
         <SectionHeader
           eyebrow="04 — Pakketten"
           title="Helder geregeld. Geen verrassingen."
-          lead="Elk pakket begint met een persoonlijk voorgesprek. Reiskosten binnen 50 km zijn inbegrepen."
+          lead="Elk pakket begint met een persoonlijk voorgesprek."
         />
         <div className="mt-16 grid gap-4 lg:grid-cols-3">
           {packages.map((p, i) => (

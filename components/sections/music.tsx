@@ -17,9 +17,17 @@ export function Music() {
             title="Hoor en zie wat je krijgt."
             lead="Mijn specialiteit: Tech House, Latin House en Moombahton. Maar op een bruiloft draai ik net zo makkelijk de grootste meezingers."
           />
-          <a href={site.socials.mixcloud} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-sm text-gold-400 hover:underline">
-            Alle sets op Mixcloud <ArrowUpRight className="size-4" aria-hidden />
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+            {[
+              { href: site.socials.mixcloud, label: "Alle sets op Mixcloud" },
+              { href: site.socials.soundcloud, label: "Volg op SoundCloud" },
+            ].map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-gold-400 hover:underline">
+                {l.label} <ArrowUpRight className="size-4" aria-hidden />
+                <span className="sr-only"> (opent in nieuw tabblad)</span>
+              </a>
+            ))}
+          </div>
         </div>
         <ul className="-mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 [scrollbar-width:none]">
           {liveClips.map((c, i) => (

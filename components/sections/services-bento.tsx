@@ -17,7 +17,7 @@ export function ServicesBento() {
           title="Elk feest vraagt om een andere avond."
           lead="Een bruiloft is geen bedrijfsborrel, en een verjaardag geen clubnacht. Kies je gelegenheid en zie hoe ik het aanpak."
         />
-        <div className="-mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-12 md:overflow-visible md:px-0 [scrollbar-width:none]">
+        <div className="-mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-12 md:overflow-visible md:px-0 [scrollbar-width:none]">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.06} className={cn("w-[85%] shrink-0 snap-start md:w-auto", layout[i])}>
               <GlowCard className="group h-full transition-colors hover:border-gold-400/25">

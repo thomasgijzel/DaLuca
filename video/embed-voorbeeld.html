@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vrije ingave – demo</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05070d; }
+  /* Verticale video: op mobiel schermbreed, op desktop begrensd in hoogte */
+  .demo-video {
+    width: min(100vw, 420px);
+    max-height: 90vh;
+    aspect-ratio: 9 / 16;
+    border-radius: 24px;
+    background: #05070d;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <!--
+    autoplay + muted + playsinline: vereist voor autoplay op iOS en Android.
+    preload="metadata": laadt alleen de kop tot de video in beeld is.
+    WebM (VP9) eerst voor kleinere bestanden; MP4 (H.264) als terugval voor Safari en oudere browsers.
+  -->
+  <video class="demo-video"
+         autoplay muted loop playsinline preload="metadata"
+         poster="vrije-ingave-demo-poster.jpg"
+         aria-label="Demo: een project beschrijven met Vrije ingave">
+    <source src="vrije-ingave-demo-web.webm" type="video/webm">
+    <source src="vrije-ingave-demo-web.mp4" type="video/mp4">
+  </video>
+</body>
+</html>

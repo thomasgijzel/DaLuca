@@ -12,7 +12,7 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light
   return { ground, well, ink, gray, accent, muted, t, second: (s, font = 15, o = {}) => t(s, font, "regular", { color: gray, ...o }),
     round: (icon, label, action, args, o = {}) => Button({ action, args }, Icon(icon, { label, font: 17, color: gray, width: 32, height: 32, ...o })),
     root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, design: "rounded", ...FULL } }; };
-const S = system({ ground: { light: "#C0D4FE", dark: "#152448" }, well: { light: "#A8C4FE", dark: "#21335E" }, ink: { light: "#111E3B", dark: "#ECF2FE" }, gray: { light: "#111E3BBF", dark: "#ECF2FEB8" }, accent: { light: "#1B3D9C", dark: "#ADC7FF" }, muted: { light: "#111E3BB8", dark: "#ECF2FE9E" } });
+const S = system({ ground: { light: "#E6EEFF", dark: "#22386A" }, well: { light: "#D2E0FF", dark: "#2E4780" }, ink: { light: "#111E3B", dark: "#ECF2FE" }, gray: { light: "#111E3BBF", dark: "#ECF2FEB8" }, accent: { light: "#1B3D9C", dark: "#ADC7FF" }, muted: { light: "#111E3BB8", dark: "#ECF2FE9E" } });
 const { t, second, round } = S;
 // The edge of each strip: climbing, descending or level, with a word and an arrow too.
 const TREND = {
@@ -118,11 +118,17 @@ widget = {
     // The map: a square of 2 x 2 map tiles around you and the nearest aircraft, at the largest zoom that holds both.
     // The other aircraft are small dots on it.
     const chart = side => {
-      const me = ctx.state.me ?? { lat: p.lat, lon: p.lon }, k = side / 512, pad = 26 / k, half = side / 2;
-      let z = 13, a, b;
-      for (; z > 3; z--) { a = world(me.lat, me.lon, z); b = world(p.lat, p.lon, z); if (Math.abs(a.x - b.x) <= 256 - 2 * pad && Math.abs(a.y - b.y) <= 256 - 2 * pad) break; }
-      a = world(me.lat, me.lon, z); b = world(p.lat, p.lon, z);
-      const n = 2 ** z, tx0 = Math.floor((a.x + b.x) / 512 - 0.5), ty0 = Math.max(0, Math.min(n - 2, Math.floor((a.y + b.y) / 512 - 0.5)));
+      const me = ctx.state.me ?? { lat: p.lat, lon: p.lon }, k = side / 512, pad = 22 / k, half = side / 2;
+      // From the closest zoom down: the first at which both points fit, with a margin, in some block of 2 x 2 tiles.
+      const place = (lo, hi) => { const t = Math.floor((lo - pad) / 256); return hi + pad <= (t + 2) * 256 ? t : null; };
+      let z = 16, a, b, tx0, ty0;
+      for (; z >= 3; z--) {
+        a = world(me.lat, me.lon, z); b = world(p.lat, p.lon, z);
+        tx0 = place(Math.min(a.x, b.x), Math.max(a.x, b.x)); ty0 = place(Math.min(a.y, b.y), Math.max(a.y, b.y));
+        if (tx0 != null && ty0 != null) break;
+      }
+      if (tx0 == null || ty0 == null) { z = 3; a = world(me.lat, me.lon, z); b = world(p.lat, p.lon, z); tx0 = Math.floor((a.x + b.x) / 512 - 0.5); ty0 = Math.floor((a.y + b.y) / 512 - 0.5); }
+      const n = 2 ** z; ty0 = Math.max(0, Math.min(n - 2, ty0));
       const at = q => ({ x: (q.x - tx0 * 256) * k, y: (q.y - ty0 * 256) * k }), inside = P => P.x > 6 && P.y > 6 && P.x < side - 6 && P.y < side - 6;
       const tiles = [0, 1].flatMap(i => [0, 1].map(j => Image(TILE(z, ((tx0 + i) % n + n) % n, ty0 + j), { mode: "fill", media: true, label: "Kaart", width: half, height: half, offset: { x: i * half, y: j * half } })));
       const A = at(a), B = at(b), others = list.slice(1).map(q => at(world(q.lat, q.lon, z))).filter(inside);

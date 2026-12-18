@@ -1,5 +1,5 @@
 {
- "skill": "8c08d1b6.a5a7e503",
+ "skill": "8c08d1b6.3bd0d21c",
  "harness": "1.1",
  "name": "Vliegtuig op kaart",
  "prompt": "Aviation widget, linked to my location: always show the nearest aircraft in the air (callsign, type, distance and direction, altitude, speed, climbing or descending), with a manual refresh. In extra large, instead of a list of aircraft, a map showing where the aircraft flies. It must load reliably. Compact, high-contrast, easy to read at a glance.",

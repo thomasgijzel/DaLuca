@@ -1,1 +1,30 @@
-{"skill": "8c08d1b6.33205cb6", "harness": "1.1", "name": "Vliegtuig op kaart", "prompt": "Aviation widget, linked to my location: always show the nearest aircraft in the air (callsign, type, distance and direction, altitude, speed, climbing or descending), with a manual refresh. In extra large, instead of a list of aircraft, a map showing where the aircraft flies. It must load reliably. Compact, high-contrast, easy to read at a glance.", "look": {"level": 3, "style": "Flight strip", "idea": "Which aircraft is nearest to me, and where", "hero": "The callsign under its distance and direction", "archetype": "color-coded list", "palette": "light blue strip ground, deep navy ink, edge in green (climb), rust (descend) or blue (level); a light street map in extra large", "type": "rounded"}, "hosts": ["api.adsb.lol", "a.basemaps.cartocdn.com", "globe.adsbexchange.com"], "location": true, "settings": [], "connector": null, "updates": [{"kind": "poll", "origin": "inferred", "minutes": 15}]}
+{
+ "skill": "8c08d1b6.a5a7e503",
+ "harness": "1.1",
+ "name": "Vliegtuig op kaart",
+ "prompt": "Aviation widget, linked to my location: always show the nearest aircraft in the air (callsign, type, distance and direction, altitude, speed, climbing or descending), with a manual refresh. In extra large, instead of a list of aircraft, a map showing where the aircraft flies. It must load reliably. Compact, high-contrast, easy to read at a glance.",
+ "look": {
+  "level": 3,
+  "style": "Flight strip",
+  "idea": "Which aircraft is nearest to me, and where",
+  "hero": "The callsign under its distance and direction",
+  "archetype": "color-coded list",
+  "palette": "light blue strip ground, deep navy ink, edge in green (climb), rust (descend) or blue (level); a light street map in extra large",
+  "type": "rounded"
+ },
+ "hosts": [
+  "api.adsb.lol",
+  "server.arcgisonline.com",
+  "globe.adsbexchange.com"
+ ],
+ "location": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 15
+  }
+ ]
+}

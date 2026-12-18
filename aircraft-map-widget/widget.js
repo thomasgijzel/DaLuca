@@ -2,7 +2,8 @@
 // Extra groot en iPad: een kaart met het vliegtuig en jou.
 const SOURCE = "https://api.adsb.lol/v2/point/";
 const MAP = "https://globe.adsbexchange.com/?icao=";
-const TILE = (z, x, y) => "https://a.basemaps.cartocdn.com/rastertiles/voyager/" + z + "/" + x + "/" + y + "@2x.png";
+// Esri World Street Map tiles: free to show without a key (note: y before x).
+const TILE = (z, x, y) => "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/" + z + "/" + y + "/" + x;
 
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
@@ -129,9 +130,9 @@ widget = {
         tiles,
         Path({ d: [["M", A.x / side, A.y / side], ["L", B.x / side, B.y / side]], width: side, height: side, stroke: "#1B3D9C", lineWidth: 2.5, dash: [5, 5], lineCap: "round" }),
         others.map(P => Circle({ fill: "#1B3D9C", width: 8, height: 8, offset: { x: P.x - 4, y: P.y - 4 } })),
-        Circle({ fill: "#1B3D9C", width: 14, height: 14, border: { color: "#FFFFFF", width: 3 }, offset: { x: A.x - 7, y: A.y - 7 }, label: "Jij" }),
+        ZStack({ width: 18, height: 18, offset: { x: A.x - 9, y: A.y - 9 }, label: "Jij" }, Circle({ fill: "#FFFFFF" }), Circle({ fill: "#1B3D9C", width: 12, height: 12 })),
         ZStack({ width: 32, height: 32, offset: { x: B.x - 16, y: B.y - 16 }, label: "Vliegtuig" }, Circle({ fill: "#FFFFFF" }), Icon("airplane", { font: 17, style: "fill", color: "#1B3D9C", rotation: p.trk })),
-        Text("© OpenStreetMap · CARTO", { font: 13, color: "#111E3B", lineLimit: 1, fixedSize: true, background: "#FFFFFFE6", cornerRadius: 6, padding: { horizontal: 6, vertical: 2 }, offset: { x: 8, y: side - 30 } }));
+        Text("Kaart © Esri", { font: 13, color: "#111E3B", lineLimit: 1, fixedSize: true, background: "#FFFFFFE6", cornerRadius: 6, padding: { horizontal: 6, vertical: 2 }, offset: { x: 8, y: side - 30 } }));
     };
 
     // Large, extraWide: the others below the strip, 1 line each.

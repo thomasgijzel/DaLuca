@@ -1,0 +1,8 @@
+{"level": 2, "use": "personal", "core": "flight category, wind dir/speed kt, visibility, ceiling, QNH hPa, raw METAR and TAF, observation age UTC, refresh", "asked": "compact, high-contrast, easy to read at a glance; aviation colors for category badge", "theme": false, "build": "weather",
+ "things": ["flight strip", "glass cockpit display", "windsock", "runway sign", "altimeter dial", "ATIS board"],
+ "ideas": [
+  {"name": "Glass cockpit", "body": "near-black display ground, white values, category badge as solid colored block", "holds": "badge holds category, wind arrow rotated to wind direction, 4 value cells", "detail": "no bezel, no glow", "own": false, "ground": "#0B0E13 #E8ECF2 #2EC27E #3B82F6 dark same", "type": "monospaced", "rows": "label over value, monospaced digits", "fit": 5, "calm": false},
+  {"name": "Flight strip", "body": "paper strip with category colored band at leading edge", "holds": "band shows category, cells hold wind vis ceil QNH", "detail": "no handwriting", "own": false, "ground": "#F4F6F8 #111418 #1E7B34 dark #14181E", "type": "default", "rows": "cells split by thin rules", "fit": 4, "calm": false},
+  {"name": "Windsock", "body": "a windsock shape pointing downwind, stripes fill by speed", "holds": "sock angle = wind dir, filled stripes = speed", "detail": "no pole scene", "own": true, "ground": "#0F1A2B #FFFFFF #F97316 dark same", "type": "rounded", "rows": "values right of sock", "fit": 3, "calm": false},
+  {"name": "Plain card", "body": "white card, ink text, one category color", "holds": "badge pill, values grid", "detail": "no shape", "own": false, "ground": "#FFFFFF #111111 #6B7280 dark #1C1C1E", "type": "default", "rows": "label value", "fit": 4, "calm": true}
+ ]}
